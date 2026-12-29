@@ -19,4 +19,4 @@ verifiers = ["verifiers>=0.5.2"]
 test = ["pytest>=7"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/atheneiot_gym", "src/atheneiot_traj_env"]
+packages = ["src/atheneiot_gym"]

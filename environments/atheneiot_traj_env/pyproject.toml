@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "atheneiot-traj-env"
+version = "0.1.0"
+description = "Reconstruct a hidden day of a cell-population time course by choosing and cross-validating optimal-transport interpolation methods; verifiable reward against simulated ground truth."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Jimena Segura" }]
+requires-python = ">=3.10"
+dependencies = ["verifiers>=0.5.2", "atheneiot-gym>=0.1.0"]
+keywords = ["optimal transport", "trajectory inference", "single-cell", "scientific computing", "tool use"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["atheneiot_traj_env"]

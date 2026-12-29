@@ -56,21 +56,23 @@ No LLM results yet: the agent loop is tested with a mock client, but this reposi
 
 It also tabulates which methods agents chose in each regime. `inspect_traces.py` prints one line per episode (submission, top cross-validation scores, labels), a full trace, or the worst episodes.
 
-## Training with verifiers
+## Environments Hub and training
 
-`atheneiot_traj_env` is a `verifiers` v1 taskset (an infinite stream of seeded time courses), with the tools served over MCP and the same reward:
+`environments/atheneiot_traj_env/` is a self-contained verifiers v1 package (an infinite stream of seeded time courses, tools served over MCP, the same reward), ready for the Environments Hub. It depends on `atheneiot-gym` from PyPI.
 
 ```bash
 vf-validate atheneiot-traj-env -n 20 --runtime.type subprocess   # gold and no-op checks, no model
+vf-run atheneiot-traj-env -m <model id> -n 100 -r 4              # rollouts with a model
+prime env push --visibility PUBLIC                               # from environments/atheneiot_traj_env
 ```
 
-The gold check (best configuration in hindsight with the true mass beats the no-movement baseline) and the no-op check (no submission scores 0) pass on all tasks checked; rollouts with a model have not been run here.
+The gold check (best configuration in hindsight with the true mass beats the no-movement baseline) and the no-op check (no submission scores 0) pass on all tasks checked. Not yet pushed to the Hub, and not yet run against a model. The `push to Environments Hub` workflow pushes it from a Linux runner once a `PRIME_API_KEY` repository secret exists (the prime CLI does not run on native Windows).
 
 ## Layout
 
 ```
 src/atheneiot_gym/         sim, methods, scoring, env, agent, evaluate, inspect_traces
-src/atheneiot_traj_env/    verifiers v1 taskset and MCP toolset
+environments/atheneiot_traj_env/  verifiers v1 package for the Environments Hub
 results/                   baselines.jsonl, traces_scripted.jsonl, report.md
 ```
 
