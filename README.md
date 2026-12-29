@@ -33,7 +33,11 @@ python -m atheneiot_gym.inspect_traces results/traces_scripted.jsonl --worst 5
 3. **The regret comes from parameter selection under non-stationary growth.** In the proliferation regime the agent picks the right family (unbalanced OT, 24 of 25 runs) but the wrong marginal relaxation: its state scores range from 0.28 to 0.96, and it does worse than the default parameter (0.768 vs 0.800). The cross-validation folds come from other intervals, where the growth imbalance is different, so they are a biased guide to the hidden interval. Better selection needs folds that resemble the hidden interval, or a model of how growth rates change.
 4. **One reward term carries no signal.** Geometric interpolation of the observed masses gets every episode within 10% of the true mass, so the mass term is solved by every policy. Before RL training it needs harder cases (uneven sampling, noisier counts, growth that changes between days) or a lower weight.
 
-No LLM results yet: the agent loop is tested with a mock client, but this repository has not been run against a model. `python -m atheneiot_gym.agent --model <name>` with `OPENAI_API_KEY` (and `OPENAI_BASE_URL` for any OpenAI-compatible server) writes traces the evaluation reads directly.
+No LLM results yet: the agent loop is tested with a mock client, but this repository has not been run against a model. The `LLM evaluation` workflow runs it from GitHub Actions against any OpenAI-compatible API (a free tier works) once an `LLM_API_KEY` repository secret exists, and commits the traces and the updated report. `python -m atheneiot_gym.agent --model <name>` with `OPENAI_API_KEY` (and `OPENAI_BASE_URL` for any OpenAI-compatible server) writes traces the evaluation reads directly.
+
+## Next: research proposal
+
+[`docs/PROPOSAL.md`](docs/PROPOSAL.md) sets out the next step: higher-dimensional lineage families with growth that changes between days, diagnostic tools, and an LLM agent post-trained with prime-rl (Dr. GRPO), evaluated on held-out regime families and on a real held-out timepoint.
 
 ## The task
 
