@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "atheneiot-gym"
+version = "0.1.0"
+description = "An agentic trajectory-inference environment for cell populations: hidden-day reconstruction with optimal transport, verifiable rewards, baselines and trace-level failure attribution."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jimena Segura" }]
+requires-python = ">=3.10"
+dependencies = ["atheneiot>=0.1.0", "numpy>=1.22", "scipy>=1.10"]
+
+[project.optional-dependencies]
+agent = ["openai>=1.40"]
+verifiers = ["verifiers>=0.5.2"]
+test = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/atheneiot_gym", "src/atheneiot_traj_env"]
